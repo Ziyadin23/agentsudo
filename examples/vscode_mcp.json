@@ -1,0 +1,17 @@
+{
+  "servers": {
+    "demo-through-agentsudo": {
+      "type": "stdio",
+      "command": "agentsudo",
+      "args": [
+        "proxy",
+        "--policy",
+        ".agentsudo/agentsudo.yaml",
+        "--",
+        "python",
+        "-m",
+        "agentsudo.demo_server"
+      ]
+    }
+  }
+}

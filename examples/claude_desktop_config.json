@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "filesystem-through-agentsudo": {
+      "command": "agentsudo",
+      "args": [
+        "proxy",
+        "--policy",
+        ".agentsudo/agentsudo.yaml",
+        "--",
+        "python",
+        "-m",
+        "agentsudo.demo_server"
+      ]
+    }
+  }
+}

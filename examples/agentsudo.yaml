@@ -1,0 +1,47 @@
+# A stricter starter policy for local development.
+mode: warn
+
+secrets:
+  scan_arguments: true
+  redact_audit_log: true
+  block_on_detect: true
+
+files:
+  deny:
+    - "**/.env"
+    - "**/.env.*"
+    - "**/.ssh/**"
+    - "**/.aws/**"
+    - "**/id_rsa"
+    - "**/id_ed25519"
+  require_approval:
+    - "**/package-lock.json"
+    - "**/pnpm-lock.yaml"
+    - "**/poetry.lock"
+    - "**/Cargo.lock"
+  allow:
+    - "./**"
+
+shell:
+  deny:
+    - "rm -rf /"
+    - "curl * | sh"
+    - "wget * | sh"
+  require_approval:
+    - "rm *"
+    - "sudo *"
+    - "curl *"
+    - "wget *"
+    - "git push *"
+    - "npm publish *"
+
+network:
+  allow_domains:
+    - "api.github.com"
+    - "docs.github.com"
+  deny_domains: []
+
+tools:
+  deny: []
+  require_approval: []
+  allow: []
